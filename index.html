@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Argentum | Ювелірні вироби та годинники</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="chrome-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon chrome-effect">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <span class="logo-text">Argentum</span>
+                </div>
+                <button class="close-btn chrome-effect" onclick="window.Telegram.WebApp.close()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="nav-tabs chrome-tabs">
+                <button class="nav-tab active mercury-tab" data-section="home">
+                    <div class="tab-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <span>Головна</span>
+                </button>
+                <button class="nav-tab mercury-tab" data-section="catalog">
+                    <div class="tab-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <span>Каталог</span>
+                </button>
+                <button class="nav-tab mercury-tab" data-section="cart">
+                    <div class="tab-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <span>Кошик</span>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            <span class="chrome-text">Argentum</span>
+                            <span class="subtitle">Ексклюзивні ювелірні вироби</span>
+                        </h1>
+                        <p class="hero-description">Відкрийте для себе унікальну колекцію ювелірних виробів та розкішних годинників від світових брендів</p>
+                        <button class="cta-button mercury-button" data-section="catalog">
+                            <span>Дослідити колекцію</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="floating-element chrome-effect">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div class="floating-element chrome-effect delay-1">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <div class="floating-element chrome-effect delay-2">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="features-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-award"></i>
+                        <span>Наші переваги</span>
+                    </h2>
+                    <div class="features-grid">
+                        <div class="feature-card chrome-card">
+                            <div class="feature-icon mercury-icon">
+                                <i class="fas fa-shipping-fast"></i>
+                            </div>
+                            <h3>Безкоштовна доставка</h3>
+                            <p>Швидка доставка по всій Україні</p>
+                        </div>
+                        <div class="feature-card chrome-card">
+                            <div class="feature-icon mercury-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <h3>Гарантія якості</h3>
+                            <p>Офіційна гарантія на всі вироби</p>
+                        </div>
+                        <div class="feature-card chrome-card">
+                            <div class="feature-icon mercury-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Безпечна оплата</h3>
+                            <p>Захищені способи оплати</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Catalog Section -->
+            <section id="catalog" class="section">
+                <div class="catalog-header">
+                    <h1 class="section-title">
+                        <i class="fas fa-gem"></i>
+                        <span>Наша колекція</span>
+                    </h1>
+                    <div class="search-box chrome-effect">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Пошук товарів...">
+                    </div>
+                </div>
+                
+                <div class="category-tabs chrome-tabs">
+                    <button class="category-tab active mercury-tab" data-category="jewelry">
+                        <div class="tab-icon">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <span>Ювелірка</span>
+                    </button>
+                    <button class="category-tab mercury-tab" data-category="watches">
+                        <div class="tab-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <span>Годинники</span>
+                    </button>
+                </div>
+                
+                <div class="products-container">
+                    <div id="jewelry" class="products-grid active">
+                        <!-- Jewelry products will be loaded here by JavaScript -->
+                    </div>
+                    
+                    <div id="watches" class="products-grid">
+                        <!-- Watches products will be loaded here by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <section id="cart" class="section">
+                <div class="cart-header">
+                    <h1 class="section-title">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Ваше замовлення</span>
+                    </h1>
+                    <div class="cart-stats chrome-card">
+                        <div class="stat-item">
+                            <span class="stat-label">Товарів:</span>
+                            <span class="stat-value" id="total-items">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Сума:</span>
+                            <span class="stat-value" id="total-price">0 грн</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-container">
+                    <div class="cart-items">
+                        <!-- Cart items will be loaded here by JavaScript -->
+                    </div>
+                    
+                    <div class="cart-empty">
+                        <div class="empty-icon mercury-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h3>Кошик порожній</h3>
+                        <p>Додайте товари з каталогу</p>
+                        <button class="cta-button mercury-button" data-section="catalog">Перейти до каталогу</button>
+                    </div>
+                    
+                    <div class="cart-summary chrome-card">
+                        <div class="summary-row">
+                            <span>Товари:</span>
+                            <span id="subtotal">0 грн</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Доставка:</span>
+                            <span>Безкоштовно</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Разом:</span>
+                            <span class="total-price">0 грн</span>
+                        </div>
+                        <button class="checkout-btn mercury-button" disabled>
+                            <i class="fas fa-credit-card"></i>
+                            <span>Оформити замовлення</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content chrome-card">
+            <button class="modal-close chrome-effect">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <!-- Product details will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content chrome-card">
+            <div class="toast-icon mercury-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <span class="toast-message">Товар додано до кошика</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
